@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f0de">
+<meta name="description" content="晚自习、校门口、小卖部。挑一个最像你的校园身份，做一组情境题，和朋友测测你们是什么搭子。">
+<meta property="og:title" content="下课铃响了｜你的校园称号是什么？">
+<meta property="og:description" content="挑选校园身份，领一张校园称号卡。发给同学，测测你们是什么搭子。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="./style.css?v=5">
+<title>下课铃响了｜你适合当我的谁？</title>
+</head>
+<body class="campus">
+<header class="mast"><div class="wrap mast-in"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">铃</span> 下课铃响了</a><span>校园回忆测试</span></div></header>
+<main class="wrap">
+<section id="home" class="home">
+<div class="intro">
+<p class="kicker" id="intro-kicker">校园身份挑战</p>
+<h1>上学时，<br>你在班里是哪种人？</h1>
+<p class="lede">换座位、抢鸡腿、临时抽问。挑个最像你的身份，看看最后会领到什么称号。</p>
+<p id="invite" class="invite" hidden></p>
+<div class="identity-form">
+  <label for="nickname">怎么称呼你？</label>
+  <input id="nickname" type="text" placeholder="填昵称，或用「课间同学」" maxlength="24" autocomplete="off">
+  <p id="nickname-error" class="live" role="status"></p>
+  <fieldset><legend>你觉得自己当年是哪种人？</legend><div id="route-options"></div></fieldset>
+</div>
+<div class="home-actions">
+<button class="primary" type="button" id="start">开始测试</button>
+<p id="quiz-length" class="length">选择身份后开始</p>
+</div>
+<details class="privacy"><summary>昵称、答题和分享说明</summary><p>昵称选填。答题、计分和生成称号卡都在当前页面完成。邀请链接只带称号编号。主动分享称号图片时，图片会显示你填的昵称。</p></details>
+</div>
+<figure class="cover campus-sticker">
+<img id="home-meme" src="./meme_laugh.webp" width="384" height="384" alt="捂嘴憋笑的水豚">
+<figcaption id="home-caption">最怕空气突然安静。</figcaption>
+</figure>
+</section>
+<section id="quiz" class="quiz paper" hidden aria-labelledby="question">
+<div class="quizbar"><button class="text-button" type="button" id="back">上一题</button><span id="count"></span></div>
+<progress id="progress" max="8" value="1"></progress>
+<p class="kicker" id="scene"></p>
+<h1 id="question" tabindex="-1"></h1>
+<figure class="question-meme"><img id="quiz-meme" width="128" height="128" alt=""><figcaption id="quiz-caption"></figcaption></figure>
+<div id="options" class="options"></div>
+<p id="quiz-note" class="length">选更像你会做的那一件。</p>
+</section>
+<div id="result" class="result" hidden>
+<section class="certificate" aria-labelledby="result-title">
+<div class="cert-head"><span>校园称号卡</span><span id="result-nickname"></span></div>
+<img id="result-meme" width="144" height="144" alt="">
+<h1 id="result-title" tabindex="-1"></h1>
+<p id="result-desc"></p><p class="length">校园趣味测试，结果随选择变化。</p><blockquote id="result-quote"></blockquote>
+<div id="traits" class="traits" aria-label="四项校园习惯"></div>
+</section>
+<section class="paper social" aria-labelledby="social-title">
+<h2 id="social-title">叫上你的同桌</h2>
+<p id="social-desc">把邀请链接发给同学。对方答完，就能看到你们是什么搭子。</p>
+<div id="match" class="match" hidden></div>
+<div class="actions"><button class="primary" type="button" id="share">复制搭子挑战</button><button class="secondary" type="button" id="poster">生成结果图</button></div>
+<div id="copy-fallback" hidden><label for="share-input">长按复制挑战文案</label><textarea id="share-input" readonly rows="3"></textarea></div>
+<div id="poster-box" hidden><img id="poster-image" alt="你的校园称号卡，可长按保存"><p class="length">在微信里长按图片保存；也可以截图分享。</p></div>
+<p class="live" id="share-status" role="status"></p>
+</section>
+<section class="game" aria-labelledby="game-title" hidden>
+<div class="game-art"><img src="./cover.webp" alt="我们那班的教室实机画面" loading="lazy" decoding="async"></div>
+<div class="game-body"><p class="kicker">广告 · 校园派对游戏</p>
+<h2 id="game-title">我们那班</h2>
+<p>晚自习里，有人趁老师板书去接水泡面，有人把纸条悄悄送到同学桌上。看准老师转身的空当，赶在铃响前把手上的事办完。</p>
+<div class="actions"><button type="button" class="light" id="preview" aria-expanded="false" aria-controls="game-preview">看两种玩法</button></div>
+<div id="game-preview" hidden>
+<ul>
+<li><strong>做面行动</strong>　接水、回座焖面，趁老师不注意嗦几口。吃完收拾干净，铃响前坐回自己的位置。</li>
+<li><strong>传走纸条</strong>　拿起纸条，认准收件同学的课桌，把纸条送过去。合作试玩可以在同一局域网输房间码加入。</li>
+</ul>
+<p class="length">开发中：五分钟派对局里，泡面和传纸条可以同时进行。好友扮演班主任的对抗玩法也在推进。</p>
+</div>
+</div>
+</section>
+<details class="game-disclosure"><summary>我们做的校园游戏</summary></details>
+<div class="replay"><button class="text-button" type="button" id="restart">重做一遍</button></div>
+</div>
+</main>
+<footer class="wrap footer"><span>校园回忆趣味测试</span><span>出品 · 我们那班</span></footer>
+<script type="module" src="./app.js?v=6"></script>
+</body></html>
